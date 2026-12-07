@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "u-customer-1",
+      "name": "Sokha Customer",
+      "phone": "+855100000001",
+      "role": "customer",
+      "store_no": null,
+      "password_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"
+    },
+    {
+      "id": "u-customer-2",
+      "name": "Nhok Meas",
+      "phone": "+855100000011",
+      "role": "customer",
+      "store_no": null,
+      "password_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"
+    },
+    {
+      "id": "u-owner-1",
+      "name": "Sreypov Owner",
+      "phone": "+855100000002",
+      "role": "owner",
+      "store_no": "MS1772901734677389312",
+      "password_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"
+    },
+    {
+      "id": "u-driver-1",
+      "name": "Dara Driver",
+      "phone": "+855100000003",
+      "role": "driver",
+      "store_no": null,
+      "password_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"
+    }
+  ]
+}

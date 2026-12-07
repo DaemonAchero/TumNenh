@@ -1,0 +1,64 @@
+{
+  "online": {
+    "u-driver-1": true
+  },
+  "jobs": [
+    {
+      "id": "job_3001",
+      "code": "TN-1004",
+      "order_id": "ord_1004",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "pickup_address": "S Cafe · St. 288, Phnom Penh",
+      "customer_id": "u-customer-2",
+      "customer_name": "Nhok Meas",
+      "dropoff_address": "St. 271, Toul Kork, Phnom Penh",
+      "distance_km": 2.4,
+      "eta_minutes": 18,
+      "payout": 1.45,
+      "status": "available",
+      "driver_id": null,
+      "driver_name": null,
+      "created_at": "2026-12-07T09:34:00+07:00",
+      "updated_at": "2026-12-07T09:34:00+07:00"
+    },
+    {
+      "id": "job_3002",
+      "code": "TN-1005",
+      "order_id": "ord_1005",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "pickup_address": "S Cafe · St. 288, Phnom Penh",
+      "customer_id": "u-customer-1",
+      "customer_name": "Sokha Customer",
+      "dropoff_address": "St. 288, Toul Kork, Phnom Penh",
+      "distance_km": 3.1,
+      "eta_minutes": 22,
+      "payout": 1.75,
+      "status": "available",
+      "driver_id": null,
+      "driver_name": null,
+      "created_at": "2026-12-07T09:36:00+07:00",
+      "updated_at": "2026-12-07T09:36:00+07:00"
+    },
+    {
+      "id": "job_3003",
+      "code": "TN-1003",
+      "order_id": "ord_1003",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "pickup_address": "S Cafe · St. 288, Phnom Penh",
+      "customer_id": "u-customer-1",
+      "customer_name": "Sokha Customer",
+      "dropoff_address": "St. 288, Toul Kork, Phnom Penh",
+      "distance_km": 2.0,
+      "eta_minutes": 15,
+      "payout": 1.2,
+      "status": "delivered",
+      "driver_id": "u-driver-1",
+      "driver_name": "Dara Driver",
+      "created_at": "2026-12-06T18:15:00+07:00",
+      "updated_at": "2026-12-06T19:10:00+07:00"
+    }
+  ]
+}

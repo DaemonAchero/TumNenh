@@ -1,0 +1,149 @@
+{
+  "orders": [
+    {
+      "id": "ord_1001",
+      "code": "TN-1001",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "customer_id": "u-customer-1",
+      "customer_name": "Sokha Customer",
+      "customer_phone": "+855100000001",
+      "address": "St. 288, Toul Kork, Phnom Penh",
+      "items": [
+        {
+          "product_id": "2432090",
+          "name": "Special beef soup small",
+          "quantity": 1,
+          "unit_price": 6.0,
+          "total": 6.0
+        }
+      ],
+      "subtotal": 6.0,
+      "delivery_fee": 0.75,
+      "total": 6.75,
+      "status": "pending",
+      "note": "No coriander please",
+      "payment_method": "Cash",
+      "driver_id": null,
+      "driver_name": null,
+      "created_at": "2026-12-07T09:12:00+07:00",
+      "updated_at": "2026-12-07T09:12:00+07:00"
+    },
+    {
+      "id": "ord_1002",
+      "code": "TN-1002",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "customer_id": "u-customer-2",
+      "customer_name": "Nhok Meas",
+      "customer_phone": "+855100000011",
+      "address": "St. 271, Toul Kork, Phnom Penh",
+      "items": [
+        {
+          "product_id": "2432348",
+          "name": "Big flat rice noodles soup",
+          "quantity": 2,
+          "unit_price": 4.56,
+          "total": 9.12
+        }
+      ],
+      "subtotal": 9.12,
+      "delivery_fee": 0.75,
+      "total": 9.87,
+      "status": "preparing",
+      "note": null,
+      "payment_method": "ABA Pay",
+      "driver_id": null,
+      "driver_name": null,
+      "created_at": "2026-12-07T09:05:00+07:00",
+      "updated_at": "2026-12-07T09:08:00+07:00"
+    },
+    {
+      "id": "ord_1003",
+      "code": "TN-1003",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "customer_id": "u-customer-1",
+      "customer_name": "Sokha Customer",
+      "customer_phone": "+855100000001",
+      "address": "St. 288, Toul Kork, Phnom Penh",
+      "items": [
+        {
+          "product_id": "2432496",
+          "name": "Stir fried mixed vegetables with seafood",
+          "quantity": 1,
+          "unit_price": 7.2,
+          "total": 7.2
+        }
+      ],
+      "subtotal": 7.2,
+      "delivery_fee": 0.75,
+      "total": 7.95,
+      "status": "delivered",
+      "note": null,
+      "payment_method": "Cash",
+      "driver_id": "u-driver-1",
+      "driver_name": "Dara Driver",
+      "created_at": "2026-12-06T18:10:00+07:00",
+      "updated_at": "2026-12-06T19:10:00+07:00"
+    },
+    {
+      "id": "ord_1004",
+      "code": "TN-1004",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "customer_id": "u-customer-2",
+      "customer_name": "Nhok Meas",
+      "customer_phone": "+855100000011",
+      "address": "St. 271, Toul Kork, Phnom Penh",
+      "items": [
+        {
+          "product_id": "2432090",
+          "name": "Special beef soup small",
+          "quantity": 1,
+          "unit_price": 6.0,
+          "total": 6.0
+        }
+      ],
+      "subtotal": 6.0,
+      "delivery_fee": 0.75,
+      "total": 6.75,
+      "status": "ready",
+      "note": null,
+      "payment_method": "Cash",
+      "driver_id": null,
+      "driver_name": null,
+      "created_at": "2026-12-07T09:20:00+07:00",
+      "updated_at": "2026-12-07T09:34:00+07:00"
+    },
+    {
+      "id": "ord_1005",
+      "code": "TN-1005",
+      "store_no": "MS1772901734677389312",
+      "store_name": "S Cafe",
+      "customer_id": "u-customer-1",
+      "customer_name": "Sokha Customer",
+      "customer_phone": "+855100000001",
+      "address": "St. 288, Toul Kork, Phnom Penh",
+      "items": [
+        {
+          "product_id": "2432348",
+          "name": "Big flat rice noodles soup",
+          "quantity": 1,
+          "unit_price": 4.56,
+          "total": 4.56
+        }
+      ],
+      "subtotal": 4.56,
+      "delivery_fee": 0.75,
+      "total": 5.31,
+      "status": "ready",
+      "note": null,
+      "payment_method": "Wing",
+      "driver_id": null,
+      "driver_name": null,
+      "created_at": "2026-12-07T09:24:00+07:00",
+      "updated_at": "2026-12-07T09:36:00+07:00"
+    }
+  ]
+}
