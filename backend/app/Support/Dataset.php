@@ -9,8 +9,8 @@ use RuntimeException;
 /**
  * Read-only access to the bundled store dataset.
  *
- * The file stays exactly as shipped (972 stores, Khmer fields already corrupted
- * upstream as `?`). Presentation cleanup happens in the repositories so the raw
+ * The file stays exactly as shipped (972 stores, UTF-8 Khmer names, tags, and
+ * promotions). Presentation cleanup happens in the repositories so the raw
  * dataset is never mutated.
  */
 final class Dataset

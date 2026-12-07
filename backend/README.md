@@ -8,7 +8,7 @@ Today the API runs entirely on the bundled JSON dataset plus `storage/app/local/
 
 | Layer | Choice |
 |---|---|
-| Runtime | PHP 8.3 |
+| Runtime | PHP 8.2+ (verified on 8.2.12 / XAMPP) |
 | Framework | Laravel 12 |
 | Auth | Opaque bearer tokens (`TokenStore`) — swap to Sanctum when Supabase lands |
 | Data now | `database/data/stores.json` + local JSON writes |
@@ -31,6 +31,23 @@ Base URL: `http://localhost:8000/api`
 curl http://localhost:8000/api
 curl "http://localhost:8000/api/v1/catalog/stores?q=soup&sort=rating&per_page=5"
 ```
+
+### No PHP on PATH?
+
+XAMPP ships everything the backend needs at `D:\Xampp\php\php.exe`. Composer's `dist` downloads need `ext-zip`, which XAMPP leaves commented out in `php.ini`. Either uncomment `extension=zip` and restart, or point `PHPRC` at a copy of the ini with it enabled.
+
+Expect 250–400 ms per request on the Windows built-in server — it reboots the framework on every hit and Defender scans the file reads. That is the dev server, not the API. `php artisan optimize` shaves a little; php-fpm on the deploy target does not have this cost.
+
+## Verify
+
+`tests/smoke.php` walks every role against a running server: catalog → customer order → owner accept → driver deliver → owner analytics, plus access control. It resets `storage/app/local/*.json` first so the run is repeatable.
+
+```bash
+php artisan serve --port=8123
+php tests/smoke.php http://127.0.0.1:8123
+```
+
+47 checks, exits non-zero on failure. Pass `--keep` to leave local state alone.
 
 ## Demo accounts
 
@@ -69,6 +86,8 @@ Failure:
 ```
 
 Validation failures return Laravel's `422` through `ForceJsonResponse`, so clients always receive JSON.
+
+Every JSON response carries `Content-Type: application/json; charset=utf-8`. Khmer store names are UTF-8; a client that ignores the charset will render them as `?????`.
 
 ## Directory map
 
@@ -150,6 +169,8 @@ backend/
 ├── routes/
 │   ├── api.php
 │   └── console.php
+├── tests/
+│   └── smoke.php                                     curl walk through all three roles
 ├── storage/
 │   ├── app/local/                                    writable JSON state
 │   ├── framework/                                    cache · sessions · views
@@ -260,4 +281,11 @@ Nothing in the controllers changes. `RepositoryServiceProvider` is the only file
 
 ## Dataset note
 
-The upstream catalog stores Khmer names as runs of `?` (for example `"S Cafe - ??? ??????"`). The JSON repository keeps English `name` and drops fields that are two or more `?` so the UI never renders mojibake. Fix the source export before the Supabase import.
+The catalog is genuine UTF-8. Khmer names, tags, and promotions are intact — `name_display` is Khmer when the store has one, English otherwise.
+
+Two things matter when you serve it:
+
+1. **Send `charset=utf-8`.** `ApiResponse` sets it explicitly. Without it Windows consoles and some HTTP clients decode the body as ANSI and Khmer arrives as `?????`. If you see question marks, the bug is the client, not the file.
+2. **Tags are messy upstream.** 330 stores carry an empty tag, and `" ប្រេន"` and `"ប្រេន"` are the same tag with a stray leading space. The repository trims and drops empty tags on read.
+
+`App\Support\Dataset` keeps the decoded 972-store document in a static for the request, so the 1.9 MB file is parsed once per request, not once per lookup.

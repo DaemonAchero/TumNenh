@@ -22,7 +22,7 @@ final class JsonStoreRepository implements StoreRepositoryInterface
 
             if ($tag !== '') {
                 $tags = array_map(
-                    static fn ($value) => mb_strtolower((string) $value),
+                    static fn ($value) => mb_strtolower(trim((string) $value)),
                     (array) ($row['tags'] ?? []),
                 );
 
@@ -92,7 +92,7 @@ final class JsonStoreRepository implements StoreRepositoryInterface
     {
         $store = [
             'store_no' => (string) ($row['store_no'] ?? ''),
-            'name' => (string) ($row['name'] ?? ''),
+            'name' => trim((string) ($row['name'] ?? '')),
             'name_km' => $this->clean($row['name_km'] ?? null),
             'name_display' => $this->clean($row['name_display'] ?? null) ?? (string) ($row['name'] ?? ''),
             'logo_url' => $row['logo_url'] ?? null,
@@ -124,7 +124,7 @@ final class JsonStoreRepository implements StoreRepositoryInterface
         return [
             'id' => (string) ($row['id'] ?? ''),
             'code' => (string) ($row['code'] ?? ''),
-            'name' => (string) ($row['name'] ?? ''),
+            'name' => trim((string) ($row['name'] ?? '')),
             'name_km' => $this->clean($row['name_km'] ?? null),
             'image_url' => $row['image_url'] ?? null,
             'price' => $discount > 0 ? $discount : $sale,
@@ -146,8 +146,9 @@ final class JsonStoreRepository implements StoreRepositoryInterface
     }
 
     /**
-     * The upstream dataset has Khmer fields corrupted as repeated `?`.
-     * Two or more are a dead field; single `?` is kept as-is.
+     * Defensive guard, not a fix. The shipped dataset is valid UTF-8, but if a
+     * future export loses its encoding a field becomes a run of `?`, which is
+     * worse to render than nothing. A single `?` is kept — it is real text.
      */
     private function clean(mixed $value): ?string
     {

@@ -46,7 +46,17 @@ curl http://localhost:8000/api/v1/catalog/stores?per_page=5
 
 `datasets/stores.json` is copied to `backend/database/data/stores.json` and is the read-only catalog. Writable state (users, tokens, orders, jobs, addresses) lands in `backend/storage/app/local/` as JSON until Supabase is connected.
 
-The Khmer fields in the upstream export are corrupted as runs of `?`. The API keeps the English `name` and drops dead fields rather than rendering mojibake.
+The catalog is UTF-8 and the Khmer names, tags, and promotions are intact — `name_display` is Khmer when the store has one. Responses send `charset=utf-8`; a client that ignores it will show `?????` and that is a client bug, not a data bug.
+
+## Verify
+
+```bash
+cd backend
+php artisan serve --port=8123
+php tests/smoke.php http://127.0.0.1:8123
+```
+
+47 checks across all three roles and the access-control boundaries.
 
 ## Branches
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Support\ApiResponse;
 use App\Support\TokenStore;
 use Closure;
 use Illuminate\Http\Request;
@@ -24,40 +25,19 @@ class AuthenticateApiToken
         $token = $request->bearerToken();
 
         if ($token === null) {
-            return response()->json([
-                'ok' => false,
-                'error' => [
-                    'code' => 'unauthenticated',
-                    'message' => 'Missing bearer token.',
-                    'details' => [],
-                ],
-            ], 401);
+            return ApiResponse::error('Missing bearer token.', 'unauthenticated', 401);
         }
 
         $row = TokenStore::resolve($token);
 
         if ($row === null) {
-            return response()->json([
-                'ok' => false,
-                'error' => [
-                    'code' => 'unauthenticated',
-                    'message' => 'Invalid or expired token.',
-                    'details' => [],
-                ],
-            ], 401);
+            return ApiResponse::error('Invalid or expired token.', 'unauthenticated', 401);
         }
 
         $user = $this->users->find((string) $row['user_id']);
 
         if ($user === null) {
-            return response()->json([
-                'ok' => false,
-                'error' => [
-                    'code' => 'unauthenticated',
-                    'message' => 'User no longer exists.',
-                    'details' => [],
-                ],
-            ], 401);
+            return ApiResponse::error('User no longer exists.', 'unauthenticated', 401);
         }
 
         $request->setUserResolver(static fn () => $user);

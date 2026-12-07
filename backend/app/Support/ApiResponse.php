@@ -8,6 +8,13 @@ use Illuminate\Http\JsonResponse;
 
 final class ApiResponse
 {
+    /**
+     * Khmer store and dish names are UTF-8. Without an explicit charset some
+     * clients (and every Windows console) decode the body as ANSI and render
+     * the Khmer text as question marks.
+     */
+    private const JSON_HEADERS = ['Content-Type' => 'application/json; charset=utf-8'];
+
     public static function ok(mixed $data = null, array $meta = [], int $status = 200): JsonResponse
     {
         $body = ['ok' => true, 'data' => $data];
@@ -16,7 +23,7 @@ final class ApiResponse
             $body['meta'] = $meta;
         }
 
-        return response()->json($body, $status);
+        return response()->json($body, $status, self::JSON_HEADERS);
     }
 
     public static function error(
@@ -32,7 +39,7 @@ final class ApiResponse
                 'message' => $message,
                 'details' => $details,
             ],
-        ], $status);
+        ], $status, self::JSON_HEADERS);
     }
 
     public static function notImplemented(string $feature): JsonResponse

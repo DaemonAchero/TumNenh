@@ -5,7 +5,7 @@
     "keywords": ["laravel", "api", "supabase", "food-delivery"],
     "license": "proprietary",
     "require": {
-        "php": "^8.3",
+        "php": "^8.2",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "league/flysystem-aws-s3-v3": "^3.0"

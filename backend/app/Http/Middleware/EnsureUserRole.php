@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Support\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,25 +20,16 @@ class EnsureUserRole
         $user = $request->user();
 
         if ($user === null) {
-            return response()->json([
-                'ok' => false,
-                'error' => [
-                    'code' => 'unauthenticated',
-                    'message' => 'Authentication required.',
-                    'details' => [],
-                ],
-            ], 401);
+            return ApiResponse::error('Authentication required.', 'unauthenticated', 401);
         }
 
         if ($roles !== [] && ! in_array($user->role, $roles, true)) {
-            return response()->json([
-                'ok' => false,
-                'error' => [
-                    'code' => 'forbidden',
-                    'message' => 'This endpoint is not available for your role.',
-                    'details' => ['role' => $user->role, 'required' => $roles],
-                ],
-            ], 403);
+            return ApiResponse::error(
+                'This endpoint is not available for your role.',
+                'forbidden',
+                403,
+                ['role' => $user->role, 'required' => $roles],
+            );
         }
 
         return $next($request);
