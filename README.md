@@ -56,7 +56,7 @@ php artisan serve --port=8123
 php tests/smoke.php http://127.0.0.1:8123
 ```
 
-47 checks across all three roles and the access-control boundaries.
+Walks all three roles plus the access-control boundaries.
 
 ## Branches
 

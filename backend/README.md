@@ -47,7 +47,7 @@ php artisan serve --port=8123
 php tests/smoke.php http://127.0.0.1:8123
 ```
 
-47 checks, exits non-zero on failure. Pass `--keep` to leave local state alone.
+Runs 45 checks and prints the total; exits non-zero on any failure. Pass `--keep` to leave local state alone.
 
 ## Demo accounts
 

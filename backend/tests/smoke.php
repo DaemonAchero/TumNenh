@@ -16,12 +16,23 @@ declare(strict_types=1);
 
 $base = rtrim($argv[1] ?? 'http://127.0.0.1:8123', '/').'/api/v1';
 $failures = 0;
+$checks = 0;
 
 if (! in_array('--keep', $argv, true)) {
     foreach (glob(dirname(__DIR__).'/storage/app/local/*.json') ?: [] as $file) {
         @unlink($file);
     }
 }
+
+$probe = curl_init(str_replace('/v1', '', $base));
+curl_setopt_array($probe, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+
+if (curl_exec($probe) === false) {
+    fwrite(STDERR, "No server at {$base}.\nStart one with: php artisan serve --port=8123\n");
+    exit(2);
+}
+
+curl_close($probe);
 
 /**
  * @return array{status: int, body: mixed}
@@ -55,7 +66,9 @@ function call(string $method, string $url, ?array $payload = null, ?string $toke
 
 function check(string $label, bool $ok, string $detail = ''): void
 {
-    global $failures;
+    global $failures, $checks;
+
+    $checks++;
 
     if (! $ok) {
         $failures++;
@@ -226,6 +239,8 @@ $logout = call('POST', $base.'/auth/logout', null, $customer);
 check('logout', data($logout, 'data.logged_out') === true);
 check('token revoked', call('GET', $base.'/auth/me', null, $customer)['status'] === 401);
 
-echo "\n".($failures === 0 ? "ALL PASS\n" : "{$failures} FAILURE(S)\n");
+echo "\n".($failures === 0
+    ? "ALL PASS — {$checks} checks\n"
+    : "{$failures} of {$checks} checks FAILED\n");
 
 exit($failures === 0 ? 0 : 1);
