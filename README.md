@@ -67,6 +67,17 @@ Walks all three roles plus the access-control boundaries.
 
 Work in `backend/` first. The mobile app will be split per role against the Figma design once the API contract is settled.
 
+## Pulling updates
+
+Read [`docs/GIT-WORKFLOW.md`](docs/GIT-WORKFLOW.md) before your first pull. The short version:
+
+```powershell
+git status
+git pull --rebase --autostash
+```
+
+That command protects uncommitted work. There is a list in that file of the five commands that do not.
+
 ## Team ownership
 
 See [`backend/docs/TEAM-MAP.md`](backend/docs/TEAM-MAP.md).
