@@ -34,11 +34,7 @@ class _StandaloneApp extends StatelessWidget {
 /// subtitle, two rounded grey fields (e-mail + new password with reveal
 /// toggle), black pill "Continue" button and the legal footer.
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({
-    super.key,
-    this.onContinue,
-    this.onBack,
-  });
+  const ForgotPasswordScreen({super.key, this.onContinue, this.onBack});
 
   /// Called with the entered e-mail and new password when "Continue" is pressed.
   final void Function(String email, String password)? onContinue;
@@ -78,9 +74,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final password = _passwordController.text;
 
     setState(() {
-      _emailError = _isValidEmail(email) ? null : 'Enter a valid e-mail address';
-      _passwordError =
-          password.length >= 6 ? null : 'Password must be at least 6 characters';
+      _emailError = _isValidEmail(email)
+          ? null
+          : 'Enter a valid e-mail address';
+      _passwordError = password.length >= 6
+          ? null
+          : 'Password must be at least 6 characters';
     });
 
     if (_emailError != null || _passwordError != null) return;
@@ -88,9 +87,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (widget.onContinue != null) {
       widget.onContinue!(email, password);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Reset password for $email')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Reset password for $email')));
     }
   }
 
@@ -148,11 +147,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         const Text(
           'Enter your email and New\nPassword to Sign In Again',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 12.5,
-            height: 1.55,
-            color: _kHintGrey,
-          ),
+          style: TextStyle(fontSize: 12.5, height: 1.55, color: _kHintGrey),
         ),
         const SizedBox(height: 30),
         _buildEmailField(),
@@ -360,7 +355,10 @@ class _LegalFooter extends StatelessWidget {
           color: Color(0xFF9A9A9A),
         ),
         children: [
-          TextSpan(text: 'By clicking \u201cContinue\u201d, I have read and agree\nwith the '),
+          TextSpan(
+            text:
+                'By clicking \u201cContinue\u201d, I have read and agree\nwith the ',
+          ),
           TextSpan(text: 'Term Sheet', style: linkStyle),
           TextSpan(text: ', '),
           TextSpan(text: 'Privacy Policy', style: linkStyle),
