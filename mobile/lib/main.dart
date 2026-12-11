@@ -1,16 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Section-4/pages/home_page.dart';
+import 'section_2/auth_theme.dart';
+import 'section_2/sign_in_screen.dart';
+
 void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      title: 'TumNenh',
+      // The auth screens are designed on white, so pin the app to a light
+      // theme. Without this the app inherits the device's dark theme and the
+      // scaffold renders on a dark canvas.
+      theme: ThemeData(
+        brightness: Brightness.light,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AuthTheme.green,
+          brightness: Brightness.light,
+        ),
+        scaffoldBackgroundColor: AuthTheme.white,
+      ),
+      themeMode: ThemeMode.light,
+      home: const SignInScreen(),
     );
   }
 }

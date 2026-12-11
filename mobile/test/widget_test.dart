@@ -1,9 +1,8 @@
-// This is a basic Flutter widget test.
+// Widget tests for the TumNenh auth flow (Section 2).
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// These replace the default counter smoke test that shipped with
+// `flutter create` — that test tapped a "+" button that no longer exists and
+// failed as soon as main.dart switched to the sign-in screen.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,20 +10,52 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('sign-in screen renders the auth form',
+      (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Create an Account'), findsOneWidget);
+    expect(find.text('Forgot Password?'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // E-mail + password.
+    expect(find.byType(TextField), findsNWidgets(2));
+  });
+
+  testWidgets('sign-in screen sits on a white background',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    final Scaffold scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+    expect(scaffold.backgroundColor, const Color(0xFFFFFFFF));
+  });
+
+  testWidgets('submitting an empty form shows a validation message',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Continue'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Please enter both email and password'), findsOneWidget);
+  });
+
+  testWidgets('create an account opens the sign-up screen',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    final Finder createAccount = find.text('Create an Account');
+    await tester.ensureVisible(createAccount);
+    await tester.tap(createAccount);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sign Up'), findsOneWidget);
+    // First name, last name, e-mail, password.
+    expect(find.byType(TextField), findsNWidgets(4));
   });
 }
