@@ -14,17 +14,18 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'TumNenh',
-      // The auth screens are designed on white, so pin the app to a light
-      // theme. Without this the app inherits the device's dark theme and the
-      // scaffold renders on a dark canvas.
+      // The auth screens are designed on light grey / white, so pin the app to
+      // a light theme. Without this the app inherits the device's dark theme
+      // and the scaffold renders on a dark canvas.
       theme: ThemeData(
         brightness: Brightness.light,
         useMaterial3: true,
+        fontFamily: AuthTheme.fontFamily,
         colorScheme: ColorScheme.fromSeed(
           seedColor: AuthTheme.green,
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: AuthTheme.white,
+        scaffoldBackgroundColor: AuthTheme.canvas,
       ),
       themeMode: ThemeMode.light,
       home: const SignInScreen(),
