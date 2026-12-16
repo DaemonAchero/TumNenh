@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/Section-4/pages/home_page.dart';
+import 'package:mobile/Section-4/reuseable-widget/balance_section.dart';
+import 'package:mobile/Section-4/reuseable-widget/profile_card.dart';
 void main() {
   runApp(const MyApp());
 }
