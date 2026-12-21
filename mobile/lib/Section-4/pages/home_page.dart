@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:mobile/Section-4/reuseable-widget/balance_section.dart';
+import 'package:mobile/Section-4/reuseable-widget/food_section.dart';
+import 'package:mobile/Section-4/reuseable-widget/food_data.dart';
 import 'package:mobile/Section-4/reuseable-widget/profile_card.dart';
 import 'package:mobile/Section-4/reuseable-widget/search_section.dart';
 
@@ -12,7 +14,6 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-
           // 1. Green gradient background
           Container(
             decoration: const BoxDecoration(
@@ -29,34 +30,10 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          // 2. White rounded background
-          Positioned(
-            top: 300,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(60),
-                  topRight: Radius.circular(60),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.white.withOpacity(0.9),
-                    blurRadius: 50,
-                    spreadRadius: 20,
-                    offset: const Offset(0, -10),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // 3. Main page content
+          // 2. Main page content
           SafeArea(
             child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
               child: Column(
                 children: [
                   const SizedBox(height: 30),
@@ -67,12 +44,72 @@ class HomePage extends StatelessWidget {
 
                   balanceSection(),
 
-                  const SizedBox(height: 50),
+                  const SizedBox(height: 25),
 
-                  searchSection(),
+                  // 3. White background and search bar
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      // WHITE BACKGROUND
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.only(top: 22),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(40),
+                            topRight: Radius.circular(40),
+                          ),
+                        ),
 
-                  // Food categories
-                  // Food products
+                        child: Column(
+                          children: [
+                            // Space for floating search bar
+                            const SizedBox(height: 65),
+
+                            // CATEGORY TABS
+                            const CategoryTabs(),
+
+                            const SizedBox(height: 30),
+
+                            // BEST SELL DISHES
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
+                              child: FoodSection(
+                                title: 'Best Sell Dishes',
+                                products: bestSellProducts,
+                              ),
+                            ),
+
+                            const SizedBox(height: 30),
+
+                            // MOST DISCOUNT
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
+                              child: FoodSection(
+                                title: 'Most Discount',
+                                products: discountProducts,
+                              ),
+                            ),
+
+                            const SizedBox(height: 40),
+                          ],
+                        ),
+                      ),
+
+                      // FLOATING SEARCH BAR
+                      const Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        child: SearchBarWidget(),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),

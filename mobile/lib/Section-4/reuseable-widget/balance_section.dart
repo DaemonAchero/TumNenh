@@ -18,7 +18,7 @@ class balanceSection extends StatelessWidget {
               children: [
                 Text(
                   "Balance",
-                  style: TextStyle(color: Colors.white, fontSize: 12),
+                  style: TextStyle(color: Colors.white, fontSize: 12,),
                 ),
                 SizedBox(height: 8),
                 Row(
@@ -55,7 +55,7 @@ class balanceSection extends StatelessWidget {
                     children: [
                       Text(
                         'Top up',
-                        style: TextStyle(color: Colors.white, fontSize: 10),
+                        style: TextStyle(color: Colors.white, fontSize: 10, fontFamily: 'AppleFonts',),
                       ),
                       SizedBox(width: 4),
                       Icon(Icons.north_east, color: Colors.white, size: 12),
