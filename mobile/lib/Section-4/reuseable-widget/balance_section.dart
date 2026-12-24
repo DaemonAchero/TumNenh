@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/Section-4/reuseable-widget/wallet_bottom_sheet.dart';
 
 class balanceSection extends StatelessWidget {
   const balanceSection({super.key});
@@ -41,7 +42,7 @@ class balanceSection extends StatelessWidget {
                 ),
                 SizedBox(height: 12),
                 //Top up button
-                Container(
+                /*Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 5,
@@ -60,6 +61,40 @@ class balanceSection extends StatelessWidget {
                       SizedBox(width: 4),
                       Icon(Icons.north_east, color: Colors.white, size: 12),
                     ],
+                  ),
+                ),*/
+                GestureDetector(
+                  onTap: () {
+                    showWalletBottomSheet(context);
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(color: Colors.white54),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Top up',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontFamily: 'AppleFonts',
+                          ),
+                        ),
+                        SizedBox(width: 4),
+                        Icon(
+                          Icons.north_east,
+                          color: Colors.white,
+                          size: 12,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
