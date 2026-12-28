@@ -37,7 +37,7 @@ class profileCard extends StatelessWidget {
           CircleAvatar(
             radius: 22,
             backgroundImage: const AssetImage(
-              'assets/images/profile.jpg',
+              'lib/assets/images/placeholder',
             ),
           ),
 

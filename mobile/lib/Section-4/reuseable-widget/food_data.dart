@@ -10,7 +10,7 @@ const List<FoodProduct> bestSellProducts = [
   ),
   FoodProduct(
     name: 'Burger French Fries',
-    image: 'lib/assets/images/burger2.jpg',
+    image: 'lib/assets/images/placeholder',
     oldPrice: '\$2.50',
     price: '\$2.25',
   ),
@@ -19,13 +19,13 @@ const List<FoodProduct> bestSellProducts = [
 const List<FoodProduct> discountProducts = [
   FoodProduct(
     name: 'Burger French Fries',
-    image: 'lib/assets/images/burger3.jpg',
+    image: 'lib/assets/images/placeholder',
     oldPrice: '\$2.50',
     price: '\$2.25',
   ),
   FoodProduct(
     name: 'Burger French Fries',
-    image: 'lib/assets/images/burger4.jpg',
+    image: 'lib/assets/images/placeholder',
     oldPrice: '\$2.50',
     price: '\$2.25',
   ),
