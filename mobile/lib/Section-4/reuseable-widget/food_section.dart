@@ -81,7 +81,7 @@ class FoodSection extends StatelessWidget {
             crossAxisCount: 2,
             crossAxisSpacing: 12,
             mainAxisSpacing: 15,
-            childAspectRatio: 0.95,
+            mainAxisExtent: 180,
           ),
           itemBuilder: (context, index) {
             final product = products[index];
