@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // ---------------------------------------------------------------------------
-// Shared palette for the Section-3 auth screens.
+// Shared palette for the Section-2 auth screens.
 // ---------------------------------------------------------------------------
 const Color _kGreen = Color(0xFF7ED321);
 const Color _kInk = Color(0xFF111111);
@@ -16,7 +16,7 @@ const Color _kLinkGreen = Color(0xFF55B000);
 
 // ---------------------------------------------------------------------------
 // Run this screen on its own:
-//   flutter run -t lib/Section-3/account_verification_screen.dart
+//   flutter run -t lib/Section-2/account_verification_screen.dart
 // ---------------------------------------------------------------------------
 void main() => runApp(const _StandaloneApp());
 
@@ -323,7 +323,7 @@ class _AccountVerificationScreenState extends State<AccountVerificationScreen> {
 // Re-usable pieces (kept private to this file).
 // ---------------------------------------------------------------------------
 
-/// Bright green circular back button used by the Section-3 screens.
+/// Bright green circular back button used by the Section-2 screens.
 class _CircleBackButton extends StatelessWidget {
   const _CircleBackButton({required this.onTap});
 

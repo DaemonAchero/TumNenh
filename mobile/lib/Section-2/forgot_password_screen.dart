@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 // ---------------------------------------------------------------------------
-// Shared palette for the Section-3 auth screens.
+// Shared palette for the Section-2 auth screens.
 // ---------------------------------------------------------------------------
 const Color _kGreen = Color(0xFF7ED321);
 const Color _kInk = Color(0xFF111111);
@@ -12,7 +12,7 @@ const Color _kLinkGreen = Color(0xFF55B000);
 
 // ---------------------------------------------------------------------------
 // Run this screen on its own:
-//   flutter run -t lib/Section-3/forgot_password_screen.dart
+//   flutter run -t lib/Section-2/forgot_password_screen.dart
 // ---------------------------------------------------------------------------
 void main() => runApp(const _StandaloneApp());
 
@@ -307,7 +307,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 // Re-usable pieces (kept private to this file).
 // ---------------------------------------------------------------------------
 
-/// Bright green circular back button used by the Section-3 screens.
+/// Bright green circular back button used by the Section-2 screens.
 class _CircleBackButton extends StatelessWidget {
   const _CircleBackButton({required this.onTap});
 
