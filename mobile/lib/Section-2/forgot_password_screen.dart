@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'account_verification_screen.dart';
+
 // ---------------------------------------------------------------------------
 // Shared palette for the Section-2 auth screens.
 // ---------------------------------------------------------------------------
@@ -69,7 +71,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$').hasMatch(value.trim());
   }
 
-  void _handleContinue() {
+  Future<void> _handleContinue() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
@@ -86,11 +88,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
     if (widget.onContinue != null) {
       widget.onContinue!(email, password);
-    } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Reset password for $email')));
+      return;
     }
+
+    // No callback supplied (e.g. running this file standalone):
+    // start a fresh verification step with the address the user typed.
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => AccountVerificationScreen(email: email),
+      ),
+      (route) => false,
+    );
   }
 
   @override

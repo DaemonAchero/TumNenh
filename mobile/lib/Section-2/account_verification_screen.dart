@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'forgot_password_screen.dart';
+
 // ---------------------------------------------------------------------------
 // Shared palette for the Section-2 auth screens.
 // ---------------------------------------------------------------------------
@@ -43,7 +45,7 @@ class AccountVerificationScreen extends StatefulWidget {
     this.email = 'imboravath@gmail.com',
     this.codeLength = 5,
     this.resendSeconds = 30,
-    this.showError = true,
+    this.expectedCode = '12345',
     this.onContinue,
     this.onResend,
   });
@@ -57,10 +59,12 @@ class AccountVerificationScreen extends StatefulWidget {
   /// Seconds before the code can be resent.
   final int resendSeconds;
 
-  /// Whether the "Incorrect Code Please Try Again" line is visible.
-  final bool showError;
+  /// The code that is accepted. In a real app this would come from your
+  /// backend; the default makes the screen testable on its own.
+  final String expectedCode;
 
-  /// Called with the entered code when "Continue" is pressed.
+  /// Called with the entered code when "Continue" is pressed and the code is
+  /// correct.
   final ValueChanged<String>? onContinue;
 
   /// Called when the user taps "Resend Code".
@@ -76,6 +80,7 @@ class _AccountVerificationScreenState extends State<AccountVerificationScreen> {
   late final List<FocusNode> _focusNodes;
   Timer? _timer;
   late int _secondsLeft;
+  bool _showError = false;
 
   @override
   void initState() {
@@ -128,27 +133,56 @@ class _AccountVerificationScreenState extends State<AccountVerificationScreen> {
     } else if (index > 0) {
       _focusNodes[index - 1].requestFocus();
     }
-    setState(() {});
+    setState(() {
+      // Clear the error as soon as the user starts fixing the code.
+      _showError = false;
+    });
   }
 
   void _handleContinue() {
     final messenger = ScaffoldMessenger.of(context);
     if (_code.length < widget.codeLength) {
+      setState(() => _showError = false);
       messenger.showSnackBar(
         const SnackBar(content: Text('Please enter the complete code.')),
       );
       return;
     }
+    if (_code != widget.expectedCode) {
+      // Wrong code: show the red message briefly, then go to the Reset
+      // Password screen so the user can request a new code and try again.
+      setState(() => _showError = true);
+      Future.delayed(const Duration(milliseconds: 700), () {
+        if (!mounted) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => const ForgotPasswordScreen(),
+          ),
+        );
+      });
+      return;
+    }
+    setState(() => _showError = false);
     if (widget.onContinue != null) {
       widget.onContinue!(_code);
+      return;
+    }
+    // No callback supplied: the code is accepted. Return to the previous
+    // screen if there is one, otherwise confirm on this screen.
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context, true);
     } else {
-      messenger.showSnackBar(SnackBar(content: Text('Verifying code $_code')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Code verified')),
+      );
     }
   }
 
   void _handleResend() {
     if (_secondsLeft > 0) return;
     widget.onResend?.call();
+    setState(() => _showError = false);
     _startCountdown();
     setState(() {});
   }
@@ -227,7 +261,7 @@ class _AccountVerificationScreenState extends State<AccountVerificationScreen> {
             ),
           ),
         ),
-        if (widget.showError) ...[
+        if (_showError) ...[
           const SizedBox(height: 12),
           const Text(
             'Incorrect Code Please Try Again',
